@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "116379410221",
+    "project_id": "k-reto",
+    "storage_bucket": "k-reto.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:116379410221:android:9011073d85b5992b3d3da4",
+        "android_client_info": {
+          "package_name": "com.mimera.Kreto_App"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBFYy8MQr88B9FMfKofA1ydsOXcmCOo6L4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
