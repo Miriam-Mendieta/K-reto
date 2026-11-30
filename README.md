@@ -82,11 +82,11 @@ k-reto/
 └── README.md
 ```
 ### 📅 Planificación y gestión
-Control de versiones: Git y GitHub con commits descriptivos por funcionalidad.
+* Control de versiones: Git y GitHub con commits descriptivos por funcionalidad.
 
-Metodología: adaptación individual de Scrum en 4 sprints con tablero de Trello (Backlog, Análisis, Diseño UI/BBDD, Desarrollo, Pruebas, Despliegue, Finalizado).
+* Metodología: adaptación individual de Scrum en 4 sprints con tablero de Trello (Backlog, Análisis, Diseño UI/BBDD, Desarrollo, Pruebas, Despliegue, Finalizado).
 
-Prototipado: diseño de pantallas y flujos en Figma.
+* Prototipado: diseño de pantallas y flujos en Figma.
 
 ### Instalación y ejecución
 * Clona el repositorio:
