@@ -6,13 +6,15 @@ plugins {
 }
 
 android {
-    namespace = "com.mimera.k_reto"
+    namespace = "com.mimera.Kreto_App"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 2
+        }
     }
 
     defaultConfig {
-        applicationId = "com.mimera.k_reto"
+        applicationId = "com.mimera.Kreto_App"
         minSdk = 28
         targetSdk = 37
         versionCode = 1

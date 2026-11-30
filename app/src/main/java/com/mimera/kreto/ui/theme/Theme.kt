@@ -1,4 +1,4 @@
-package com.mimera.k_reto.ui.theme
+package com.mimera.kreto.ui.theme
 
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme

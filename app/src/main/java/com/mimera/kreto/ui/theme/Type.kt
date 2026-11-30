@@ -1,4 +1,4 @@
-package com.mimera.k_reto.ui.theme
+package com.mimera.kreto.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

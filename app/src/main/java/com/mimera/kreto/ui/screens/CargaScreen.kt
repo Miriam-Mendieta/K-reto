@@ -1,4 +1,4 @@
-package com.mimera.k_reto.ui.screens
+package com.mimera.kreto.ui.screens
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -20,13 +20,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mimera.k_reto.R
-import com.mimera.k_reto.ui.theme.KretoTheme
-import com.mimera.k_reto.ui.theme.kretoBackground
-import com.mimera.k_reto.ui.theme.kretoPrimary
-import com.mimera.k_reto.ui.theme.kretoSurface
-import com.mimera.k_reto.ui.theme.kretoTextoPrincipal
-import com.mimera.k_reto.ui.theme.kretoTextoSecundario
+import com.mimera.kreto.ui.theme.KretoTheme
+import com.mimera.kreto.ui.theme.kretoBackground
+import com.mimera.kreto.ui.theme.kretoPrimary
+import com.mimera.kreto.ui.theme.kretoSurface
+import com.mimera.kreto.ui.theme.kretoTextoPrincipal
+import com.mimera.kreto.ui.theme.kretoTextoSecundario
 
 
 @Composable //Le dice a Compose que esta función va a dibujar elementos de interfaz.

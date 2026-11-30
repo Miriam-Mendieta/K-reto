@@ -1,4 +1,4 @@
-package com.mimera.k_reto
+package com.mimera.kreto
 
 import org.junit.Test
 
