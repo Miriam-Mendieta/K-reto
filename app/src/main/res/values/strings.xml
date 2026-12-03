@@ -1,6 +1,2 @@
-<resources>
-    <string name="app_name">k-challenge</string>
-    <string name="preparando">preparing your challenge&#8230;</string>
-    <string name="reto">Kotlin, one challenge at a time.</string>
-    <string name="juega">PLAY - LEARN - IMPROVE YOURSELF</string>
-</resources>
+<?xml version="1.0" encoding="utf-8"?>
+<resources></resources>
