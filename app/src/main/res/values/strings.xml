@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="app_name">K-Reto</string>
     <string name="kotlin_reto">Kotlin, un reto a la vez.</string>
-    <string name="preparando">Preparando tu reto...</string>
+    <string name="preparando">Preparando tu reto&#8230;</string>
     <string name="lema_inferior">JUEGA • APRENDE • SUPÉRATE</string>
+    <string name="Aprende">Aprende Kotlin Jugando</string>
+    <string name="descripcio_resuelve">Resuelve retos cortos y prácticos para reforzar tus bases.</string>
+    <string name="titulo_supera">Supera Cada Nivel</string>
+    <string name="descripcion_prueba">Pon a prueba tu lógica y mejora tu puntuación en cada ronda.</string>
+    <string name="titulo_listo">¡Todo Listo!</string>
+    <string name="descripcion_listo">Inicia sesión o crea tu cuenta para comenzar en K-Reto.</string>
+    <string name="saltar">Saltar</string>
+    <string name="siguiente">Siguiente</string>
+    <string name="empezar">Empezar</string>
 </resources>

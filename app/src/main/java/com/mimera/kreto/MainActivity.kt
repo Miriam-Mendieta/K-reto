@@ -4,7 +4,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.tooling.preview.Preview
+import com.mimera.kreto.ui.navigation.Navigation
+import com.mimera.kreto.ui.theme.KretoTheme
 
 
 class MainActivity : ComponentActivity() {
@@ -12,7 +15,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-           Navigation()
+            KretoTheme(darkTheme = true) {
+                Navigation()
+            }
         }
+    }
+}
+@Preview(showBackground = true)
+@Composable
+fun NavigationPreview() {
+    KretoTheme(darkTheme = true) {
+        Navigation()
     }
 }

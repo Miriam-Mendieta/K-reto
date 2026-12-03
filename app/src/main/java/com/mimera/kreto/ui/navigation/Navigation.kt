@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.mimera.kreto.ui.screens.autenticacion.AutenticacionViewModel
+import com.mimera.kreto.ui.screens.onboarding.OnboardingScreen
 import com.mimera.kreto.ui.screens.splash.SplashScreen
 
 /**
@@ -43,7 +44,14 @@ fun Navigation() {
                 }
             )
         }
+
+// Pantalla de Introducción (OnboardingScreen)
+        composable<Routes.Onboarding> {
+            OnboardingScreen(navController = navController)
+        }
     }
 }
+
+
 
 
