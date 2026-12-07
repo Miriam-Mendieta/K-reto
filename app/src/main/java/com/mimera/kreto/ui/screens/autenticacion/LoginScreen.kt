@@ -11,18 +11,22 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldState
+import androidx.compose.foundation.text.input.TextObfuscationMode
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
+import androidx.compose.material.icons.outlined.Visibility
+import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
@@ -34,42 +38,40 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mimera.kreto.ui.components.KretoLayout
 import com.mimera.kreto.ui.theme.KretoTheme
 
-
-
 @Composable
 fun LoginScreen(
-    viewModel: AutenticacionViewModel,
     onLoginSuccess: () -> Unit,
     onCrearPerfilClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: AutenticacionViewModel = viewModel()
 ) {
-    LaunchedEffect(viewModel.loginExitoso) {
-        if (viewModel.loginExitoso) {
-            viewModel.resetearEstadoAutenticacion()
+    LaunchedEffect(viewModel.autenticado) {
+        if (viewModel.autenticado) {
+            viewModel.consumirAutenticacion()
             onLoginSuccess()
         }
     }
 
     LoginContenido(
-        correo = viewModel.correoLogin,
-        contrasena = viewModel.contrasenaLogin,
-        errorMensaje = viewModel.errorLogin,
-        isLoading = viewModel.isLoading,
-        onCorreoChange = viewModel::actualizarCorreoLogin,
-        onContrasenaChange = viewModel::actualizarContrasenaLogin,
+        correo = viewModel.email,
+        contrasena = viewModel.password,
+        errorMensaje = viewModel.mensajeError,
+        isLoading = viewModel.cargando,
+        onCorreoChange = viewModel::onEmailChange,
+        onContrasenaChange = viewModel::onPasswordChange,
         onIniciarSesionClick = viewModel::iniciarSesion,
         onCrearPerfilClick = onCrearPerfilClick,
         modifier = modifier
@@ -89,7 +91,6 @@ fun LoginContenido(
     modifier: Modifier = Modifier
 ) {
     val colorScheme = MaterialTheme.colorScheme
-    var contrasenaVisible by remember { mutableStateOf(false) }
 
     KretoLayout(
         modifier = modifier
@@ -113,7 +114,7 @@ fun LoginContenido(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "Accede a tu perfil de Koder y continúa sumando XP",
+                text = "Resuelve retos, suma puntos y desbloquea tu potencial.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -160,53 +161,10 @@ fun LoginContenido(
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    OutlinedTextField(
-                        value = contrasena,
-                        onValueChange = onContrasenaChange,
-                        label = { Text("Contraseña") },
-                        singleLine = true,
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Outlined.Lock,
-                                contentDescription = null,
-                                tint = colorScheme.primary
-                            )
-                        },
-                        trailingIcon = {
-                            IconButton(onClick = { contrasenaVisible = !contrasenaVisible }) {
-                                Icon(
-                                    imageVector = if (contrasenaVisible) {
-                                        Icons.Rounded.VisibilityOff
-                                    } else {
-                                        Icons.Rounded.Visibility
-                                    },
-                                    contentDescription = if (contrasenaVisible) {
-                                        "Ocultar contraseña"
-                                    } else {
-                                        "Mostrar contraseña"
-                                    },
-                                    tint = colorScheme.onSurfaceVariant
-                                )
-                            }
-                        },
-                        visualTransformation = if (contrasenaVisible) {
-                            VisualTransformation.None
-                        } else {
-                            PasswordVisualTransformation()
-                        },
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Password,
-                            imeAction = ImeAction.Done
-                        ),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = colorScheme.primary,
-                            unfocusedBorderColor = colorScheme.outlineVariant,
-                            focusedTextColor = colorScheme.onSurface,
-                            unfocusedTextColor = colorScheme.onSurface,
-                            focusedLabelColor = colorScheme.primary,
-                            unfocusedLabelColor = colorScheme.onSurfaceVariant
-                        ),
-                        modifier = Modifier.fillMaxWidth()
+                    KretoPasswordField(
+                        password = contrasena,
+                        onPasswordChange = onContrasenaChange,
+                        imeAction = ImeAction.Done
                     )
 
                     if (!errorMensaje.isNullOrBlank()) {
@@ -270,6 +228,83 @@ fun LoginContenido(
             }
         }
     }
+}
+
+@Composable
+internal fun KretoPasswordField(
+    password: String,
+    onPasswordChange: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    label: String = "Contraseña",
+    imeAction: ImeAction = ImeAction.Done
+) {
+    val colorScheme = MaterialTheme.colorScheme
+    val passwordState: TextFieldState = rememberTextFieldState(initialText = password)
+    var contrasenaVisible by remember { mutableStateOf(false) }
+
+    LaunchedEffect(passwordState) {
+        snapshotFlow { passwordState.text.toString() }
+            .collect { textoActual ->
+                if (textoActual != password) {
+                    onPasswordChange(textoActual)
+                }
+            }
+    }
+
+    LaunchedEffect(password) {
+        if (passwordState.text.toString() != password) {
+            passwordState.edit {
+                replace(0, length, password)
+            }
+        }
+    }
+
+    OutlinedSecureTextField(
+        state = passwordState,
+        label = { Text(label) },
+        leadingIcon = {
+            Icon(
+                imageVector = Icons.Outlined.Lock,
+                contentDescription = null,
+                tint = colorScheme.primary
+            )
+        },
+        trailingIcon = {
+            IconButton(onClick = { contrasenaVisible = !contrasenaVisible }) {
+                Icon(
+                    imageVector = if (contrasenaVisible) {
+                        Icons.Outlined.VisibilityOff
+                    } else {
+                        Icons.Outlined.Visibility
+                    },
+                    contentDescription = if (contrasenaVisible) {
+                        "Ocultar contraseña"
+                    } else {
+                        "Mostrar contraseña"
+                    },
+                    tint = colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        textObfuscationMode = if (contrasenaVisible) {
+            TextObfuscationMode.Visible
+        } else {
+            TextObfuscationMode.RevealLastTyped
+        },
+        keyboardOptions = KeyboardOptions(
+            keyboardType = KeyboardType.Password,
+            imeAction = imeAction
+        ),
+        colors = OutlinedTextFieldDefaults.colors(
+            focusedBorderColor = colorScheme.primary,
+            unfocusedBorderColor = colorScheme.outlineVariant,
+            focusedTextColor = colorScheme.onSurface,
+            unfocusedTextColor = colorScheme.onSurface,
+            focusedLabelColor = colorScheme.primary,
+            unfocusedLabelColor = colorScheme.onSurfaceVariant
+        ),
+        modifier = modifier.fillMaxWidth()
+    )
 }
 
 @Preview(showBackground = true)

@@ -2,17 +2,22 @@ package com.mimera.kreto.ui.navigation
 
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.mimera.kreto.ui.components.KretoLayout
 import com.mimera.kreto.ui.screens.autenticacion.AutenticacionViewModel
 import com.mimera.kreto.ui.screens.autenticacion.LoginScreen
 import com.mimera.kreto.ui.screens.autenticacion.RegistroScreen
@@ -82,14 +87,23 @@ fun Navigation(
         }
 
         composable<Routes.Home> {
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = "Inicio K-Reto",
-                    style = MaterialTheme.typography.headlineMedium
-                )
+            val jugador = authViewModel.jugadorActual
+            KretoLayout {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 24.dp, vertical = 20.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = if (jugador != null) "¡Hola, ${jugador.nombreUsuario}!" else "Inicio K-Reto",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+
+                }
             }
         }
     }
