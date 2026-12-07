@@ -1,4 +1,4 @@
-package com.kreto.app.ui.screens.onboarding
+package com.mimera.kreto.ui.screens.onboarding
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -11,9 +11,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Code
 import androidx.compose.material.icons.rounded.EmojiEvents
@@ -21,7 +21,6 @@ import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,7 +32,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.navigation.NavHostController
+import com.mimera.kreto.ui.components.KretoLayout
+import com.mimera.kreto.ui.theme.KretoTheme
 import kotlinx.coroutines.launch
 
 data class PasoOnboarding(
@@ -44,7 +44,7 @@ data class PasoOnboarding(
 
 private val pasosPorDefecto = listOf(
     PasoOnboarding(
-        titulo = "Aprende Kotlin paso a paso",
+        titulo = "Repasa Kotlin paso a paso",
         descripcion = "Avanza por 3 niveles (Básico, Intermedio y Avanzado) con tarjetas rápidas y fragmentos de código.",
         icono = Icons.Rounded.School
     ),
@@ -61,8 +61,8 @@ private val pasosPorDefecto = listOf(
 )
 
 @Composable
-context(navController: NavHostController, onFinalizarOnboarding: () -> Unit)
 fun OnboardingScreen(
+    onFinalizarOnboarding: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     OnboardingContenido(
@@ -82,14 +82,13 @@ fun OnboardingContenido(
     val coroutineScope = rememberCoroutineScope()
     val esUltimaPagina = pagerState.currentPage == pasos.lastIndex
 
-    Surface(
-        modifier = modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.background
+    KretoLayout(
+        modifier = modifier
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(24.dp),
+                .padding(horizontal = 24.dp, vertical = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
@@ -187,7 +186,7 @@ fun OnboardingContenido(
 @Preview(showBackground = true)
 @Composable
 fun OnboardingPreview() {
-    MaterialTheme {
+    KretoTheme(darkTheme = true) {
         OnboardingContenido(
             pasos = pasosPorDefecto,
             onComenzarClick = {}

@@ -1,6 +1,5 @@
 package com.mimera.kreto.ui.screens.autenticacion
 
-
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -14,23 +13,32 @@ class AutenticacionViewModel(
 
     // Campos del formulario
     var nombreUsuario by mutableStateOf("")
-        private set // Solo AutenticacionViewModel puede modificar este valor desde dentro
+        private set
 
     var email by mutableStateOf("")
-        private set //Evita que la vista cambie el correo sin pasar por las funciones del ViewModel
+        private set
 
     var password by mutableStateOf("")
-        private set // Mantiene el control de cambios centralizado en esta clase
+        private set
 
-    // Estados de la interfaz
+    var fechaNacimiento by mutableStateOf("")
+        private set
+
+    var aceptaTerminos by mutableStateOf(false)
+        private set
+
+    // Estados de validación y de la interfaz
+    var nombreError by mutableStateOf<String?>(null)
+        private set
+
     var cargando by mutableStateOf(false)
-        private set // Solo el ViewModel puede activar o desactivar el estado de carga
+        private set
 
     var mensajeError by mutableStateOf<String?>(null)
         private set
 
     var jugadorActual by mutableStateOf<Jugador?>(null)
-        private set // Impide sobrescribir el jugador desde fuera del ViewModel
+        private set
 
     var autenticado by mutableStateOf(false)
         private set
@@ -38,6 +46,7 @@ class AutenticacionViewModel(
     // Actualizar campos desde la pantalla
     fun onNombreUsuarioChange(nuevoValor: String) {
         nombreUsuario = nuevoValor
+        nombreError = if (nuevoValor.isBlank()) "El nombre es obligatorio" else null
         mensajeError = null
     }
 
@@ -51,8 +60,23 @@ class AutenticacionViewModel(
         mensajeError = null
     }
 
-    fun registrar() { //Valida los datos y registra un nuevo jugador
-        if (nombreUsuario.isBlank() || email.isBlank() || password.isBlank()) {
+    fun onFechaNacimientoChange(nuevaFecha: String) {
+        fechaNacimiento = nuevaFecha
+        mensajeError = null
+    }
+
+    fun onAceptaTerminosChange(aceptado: Boolean) {
+        aceptaTerminos = aceptado
+        mensajeError = null
+    }
+
+    fun registrar() {
+        if (nombreUsuario.isBlank()) {
+            nombreError = "El nombre es obligatorio"
+            return
+        }
+
+        if (email.isBlank() || password.isBlank()) {
             mensajeError = "Completa todos los campos"
             return
         }
@@ -62,53 +86,68 @@ class AutenticacionViewModel(
             return
         }
 
-        cargando = true
-        mensajeError = null
+        if (!aceptaTerminos) {
+            mensajeError = "Debes aceptar los términos y la política de privacidad"
+            return
+        }
+
+        iniciarCarga()
 
         repository.registrarJugador(
             email = email,
             password = password,
             nombreUsuario = nombreUsuario,
-            onExito = { jugador ->
-                cargando = false
-                jugadorActual = jugador
-                autenticado = true
-            },
-            onError = { error ->
-                cargando = false
-                mensajeError = error
-            }
+            onExito = ::manejarExito,
+            onError = ::manejarError
         )
     }
 
-    fun iniciarSesion() { //se válida los datos e inicia sesión con un jugador existente
+    fun iniciarSesion() {
         if (email.isBlank() || password.isBlank()) {
             mensajeError = "Introduce tu correo y contraseña"
             return
         }
 
-        cargando = true
-        mensajeError = null
+        iniciarCarga()
 
         repository.iniciarSesion(
             email = email,
             password = password,
-            onExito = { jugador ->
-                cargando = false
-                jugadorActual = jugador
-                autenticado = true
-            },
-            onError = { error ->
-                cargando = false
-                mensajeError = error
-            }
+            onExito = ::manejarExito,
+            onError = ::manejarError
         )
     }
-    fun limpiarFormulario() { //Limpia el formulario y errores al cambiar entre Login y Registro
+
+    fun consumirAutenticacion() {
+        autenticado = false
+    }
+
+    fun limpiarFormulario() {
         nombreUsuario = ""
         email = ""
         password = ""
+        fechaNacimiento = ""
+        aceptaTerminos = false
+        nombreError = null
         mensajeError = null
+        autenticado = false
         cargando = false
+    }
+
+    private fun iniciarCarga() {
+        cargando = true
+        mensajeError = null
+        nombreError = null
+    }
+
+    private fun manejarExito(jugador: Jugador) {
+        cargando = false
+        jugadorActual = jugador
+        autenticado = true
+    }
+
+    private fun manejarError(error: String) {
+        cargando = false
+        mensajeError = error
     }
 }
