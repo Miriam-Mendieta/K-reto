@@ -1,8 +1,8 @@
-package com.mimera.kreto.ui.screens.onboarding
-
+package com.kreto.app.ui.screens.onboarding
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,155 +13,172 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.rounded.Code
+import androidx.compose.material.icons.rounded.EmojiEvents
+import androidx.compose.material.icons.rounded.School
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
-import com.mimera.Kreto_App.R
-import com.mimera.kreto.ui.navigation.Routes
-import com.mimera.kreto.ui.theme.KretoTheme
+import androidx.navigation.NavHostController
 import kotlinx.coroutines.launch
 
-/**
- * Representa cada paso de la introducción de K-Reto.
- */
 data class PasoOnboarding(
     val titulo: String,
     val descripcion: String,
     val icono: ImageVector
 )
 
-/**
- * Pantalla de onboarding de K-Reto.
- */
+private val pasosPorDefecto = listOf(
+    PasoOnboarding(
+        titulo = "Aprende Kotlin paso a paso",
+        descripcion = "Avanza por 3 niveles (Básico, Intermedio y Avanzado) con tarjetas rápidas y fragmentos de código.",
+        icono = Icons.Rounded.School
+    ),
+    PasoOnboarding(
+        titulo = "Gana +10 y arriesga -5",
+        descripcion = "Cada acierto suma +10 puntos y cada fallo resta -5 puntos con explicación al instante.",
+        icono = Icons.Rounded.Code
+    ),
+    PasoOnboarding(
+        titulo = "Escala al Top 10",
+        descripcion = "Supera rondas, desbloquea niveles y compite por las primeras posiciones del ranking.",
+        icono = Icons.Rounded.EmojiEvents
+    )
+)
+
 @Composable
-fun OnboardingScreen(navController: NavController) {
+context(navController: NavHostController, onFinalizarOnboarding: () -> Unit)
+fun OnboardingScreen(
+    modifier: Modifier = Modifier
+) {
     OnboardingContenido(
-        onFinalizar = {
-            navController.navigate(Routes.Login) {
-                popUpTo<Routes.Onboarding> { inclusive = true }
-            }
-        }
+        pasos = pasosPorDefecto,
+        onComenzarClick = onFinalizarOnboarding,
+        modifier = modifier
     )
 }
 
-/**
- * Contenido visual del onboarding
- */
 @Composable
 fun OnboardingContenido(
-    onFinalizar: () -> Unit
+    pasos: List<PasoOnboarding>,
+    onComenzarClick: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    val pasos = listOf(
-        PasoOnboarding(
-            titulo = stringResource(R.string.Aprende),
-            descripcion = stringResource(R.string.descripcio_resuelve),
-            icono = Icons.Default.DateRange
-        ),
-        PasoOnboarding(
-            titulo = stringResource(R.string.titulo_supera),
-            descripcion = stringResource(R.string.descripcion_prueba),
-            icono = Icons.Default.Edit
-        ),
-        PasoOnboarding(
-            titulo = stringResource(R.string.titulo_listo),
-            descripcion = stringResource(R.string.descripcion_listo),
-            icono = Icons.Default.CheckCircle
-        )
-    )
-
-    val pagerState = rememberPagerState(initialPage = 0) { pasos.size }
-    val scope = rememberCoroutineScope()
+    val pagerState = rememberPagerState(pageCount = { pasos.size })
+    val coroutineScope = rememberCoroutineScope()
     val esUltimaPagina = pagerState.currentPage == pasos.lastIndex
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(16.dp)
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
     ) {
-        // Área principal con las páginas deslizables
-        HorizontalPager(
-            state = pagerState,
+        Column(
             modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-        ) { pagina ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(24.dp),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Icon(
-                    imageVector = pasos[pagina].icono,
-                    contentDescription = null,
-                    modifier = Modifier.size(88.dp),
-                    tint = MaterialTheme.colorScheme.primary
-                )
-                Spacer(modifier = Modifier.height(24.dp))
-                Text(
-                    text = pasos[pagina].titulo,
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    textAlign = TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(12.dp))
-                Text(
-                    text = pasos[pagina].descripcion,
-                    fontSize = 15.sp,
-                    textAlign = TextAlign.Center,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-            }
-        }
-
-        // Barra inferior de navegación
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+                .fillMaxSize()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            if (!esUltimaPagina) {
-                TextButton(onClick = onFinalizar) {
-                    Text(stringResource(R.string.saltar))
-                }
-
-                Button(onClick = {
-                    scope.launch {
-                        pagerState.animateScrollToPage(pagerState.currentPage + 1)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End
+            ) {
+                if (!esUltimaPagina) {
+                    TextButton(onClick = onComenzarClick) {
+                        Text(text = "Saltar")
                     }
-                }) {
-                    Text(stringResource(R.string.siguiente))
                 }
-            } else {
-                Button(
-                    onClick = onFinalizar,
-                    modifier = Modifier.fillMaxWidth()
+            }
+
+            HorizontalPager(
+                state = pagerState,
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+            ) { page ->
+                val paso = pasos[page]
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text(stringResource(R.string.empezar))
+                    Icon(
+                        imageVector = paso.icono,
+                        contentDescription = paso.titulo,
+                        modifier = Modifier.size(88.dp),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+
+                    Spacer(modifier = Modifier.height(28.dp))
+
+                    Text(
+                        text = paso.titulo,
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        text = paso.descripcion,
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
                 }
+            }
+
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                repeat(pasos.size) { index ->
+                    val activo = index == pagerState.currentPage
+                    Box(
+                        modifier = Modifier
+                            .size(if (activo) 10.dp else 8.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (activo) MaterialTheme.colorScheme.primary
+                                else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                            )
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            Button(
+                onClick = {
+                    if (esUltimaPagina) {
+                        onComenzarClick()
+                    } else {
+                        coroutineScope.launch {
+                            pagerState.animateScrollToPage(pagerState.currentPage + 1)
+                        }
+                    }
+                },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+            ) {
+                Text(text = if (esUltimaPagina) "Empezar" else "Siguiente")
             }
         }
     }
@@ -170,7 +187,10 @@ fun OnboardingContenido(
 @Preview(showBackground = true)
 @Composable
 fun OnboardingPreview() {
-    KretoTheme(darkTheme = true) {
-        OnboardingContenido(onFinalizar = {})
+    MaterialTheme {
+        OnboardingContenido(
+            pasos = pasosPorDefecto,
+            onComenzarClick = {}
+        )
     }
 }
