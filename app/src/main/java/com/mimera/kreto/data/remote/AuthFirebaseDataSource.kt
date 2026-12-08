@@ -1,19 +1,29 @@
 package com.mimera.kreto.data.remote
 
-
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.mimera.kreto.model.Jugador
 
-class AuthFirebaseDataSource {
-    private val auth = FirebaseAuth.getInstance() // Instancia de Firebase Authentication
-    private val firestore = FirebaseFirestore.getInstance() //Instancia de Firestore
-    fun existeNombreUsuario(  // Comprobar si el nombre de usuario ya existe en Firestore
+class AuthFirebaseDataSource(
+    private val auth: FirebaseAuth = FirebaseAuth.getInstance(),
+    private val firestore: FirebaseFirestore = FirebaseFirestore.getInstance()
+) {
+
+    /**
+     * Comprueba si el nombre de usuario ya existe en la colección "jugadores" de Firestore.
+     */
+    fun existeNombreUsuario(
         nombreUsuario: String,
         onResultado: (Boolean) -> Unit
     ) {
+        val nombreLimpio = nombreUsuario.trim()
+        if (nombreLimpio.isBlank()) {
+            onResultado(false)
+            return
+        }
+
         firestore.collection("jugadores")
-            .whereEqualTo("nombreUsuario", nombreUsuario.trim())
+            .whereEqualTo("nombreUsuario", nombreLimpio)
             .get()
             .addOnSuccessListener { documentos ->
                 onResultado(!documentos.isEmpty)
@@ -23,77 +33,96 @@ class AuthFirebaseDataSource {
             }
     }
 
-    fun registrarUsuario( // Registrar un nuevo usuario en Auth y guardarlo en Firestore
+    /**
+     * Registra un nuevo usuario en Firebase Auth y guarda su perfil inicial en Firestore.
+     */
+    fun registrarUsuario(
         email: String,
         password: String,
         nombreUsuario: String,
         onExito: (Jugador) -> Unit,
         onError: (String) -> Unit
     ) {
-        auth.createUserWithEmailAndPassword(email.trim(), password)
-            .addOnSuccessListener {
-                val firebaseUser = auth.currentUser
+        val emailLimpio = email.trim()
+        val nombreLimpio = nombreUsuario.trim()
 
-                if (firebaseUser != null) {
-                    val jugador = Jugador(
-                        id = firebaseUser.uid,
-                        nombreUsuario = nombreUsuario.trim(),
-                        email = email.trim()
-                    )
-
-                    firestore.collection("jugadores")
-                        .document(firebaseUser.uid)
-                        .set(jugador)
-                        .addOnSuccessListener {
-                            onExito(jugador)
-                        }
-                        .addOnFailureListener { error ->
-                            onError(error.message ?: "Error al guardar el perfil")
-                        }
+        auth.createUserWithEmailAndPassword(emailLimpio, password)
+            .addOnSuccessListener { authResult ->
+                val uid = authResult.user?.uid ?: auth.currentUser?.uid
+                if (uid == null) {
+                    onError("No se pudo obtener el usuario tras el registro")
+                    return@addOnSuccessListener
                 }
+
+                val jugador = Jugador(
+                    id = uid,
+                    nombreUsuario = nombreLimpio,
+                    email = emailLimpio
+                )
+
+                firestore.collection("jugadores")
+                    .document(uid)
+                    .set(jugador)
+                    .addOnSuccessListener {
+                        onExito(jugador)
+                    }
+                    .addOnFailureListener { error ->
+                        onError(error.localizedMessage ?: "Error al guardar el perfil")
+                    }
             }
             .addOnFailureListener { error ->
-                onError(error.message ?: "Error al registrar usuario")
+                onError(error.localizedMessage ?: "Error al registrar usuario")
             }
     }
 
-    fun iniciarSesion( //Iniciar sesión y traer los datos del jugador desde Firestore
+    /**
+     * Inicia sesión en Firebase Auth y obtiene el perfil del jugador desde Firestore.
+     */
+    fun iniciarSesion(
         email: String,
         password: String,
         onExito: (Jugador) -> Unit,
         onError: (String) -> Unit
     ) {
-        auth.signInWithEmailAndPassword(email.trim(), password)
-            .addOnSuccessListener {
-                val uid = auth.currentUser?.uid
+        val emailLimpio = email.trim()
 
-                if (uid != null) {
-                    firestore.collection("jugadores")
-                        .document(uid)
-                        .get()
-                        .addOnSuccessListener { documento ->
-                            val jugador = documento.toObject(Jugador::class.java)
-                            if (jugador != null) {
-                                onExito(jugador)
-                            } else {
-                                onError("No se encontró el perfil del jugador")
-                            }
-                        }
-                        .addOnFailureListener { error ->
-                            onError(error.message ?: "Error al cargar el perfil")
-                        }
+        auth.signInWithEmailAndPassword(emailLimpio, password)
+            .addOnSuccessListener { authResult ->
+                val uid = authResult.user?.uid ?: auth.currentUser?.uid
+                if (uid == null) {
+                    onError("No se pudo obtener el usuario autenticado")
+                    return@addOnSuccessListener
                 }
+
+                firestore.collection("jugadores")
+                    .document(uid)
+                    .get()
+                    .addOnSuccessListener { documento ->
+                        val jugador = documento.toObject(Jugador::class.java)
+                        if (jugador != null) {
+                            onExito(jugador)
+                        } else {
+                            onError("No se encontró el perfil del jugador")
+                        }
+                    }
+                    .addOnFailureListener { error ->
+                        onError(error.localizedMessage ?: "Error al cargar el perfil")
+                    }
             }
             .addOnFailureListener { error ->
-                onError(error.message ?: "Correo o contraseña incorrectos")
+                onError(error.localizedMessage ?: "Correo o contraseña incorrectos")
             }
     }
 
-    fun haySesionActiva(): Boolean { //Saber si hay alguien con sesión iniciada (splash)
-        return auth.currentUser != null
-    }
+    /**
+     * Comprueba si ya existe una sesión activa en el dispositivo.
+     */
+    fun haySesionActiva(): Boolean = auth.currentUser != null
 
-    fun cerrarSesion() { //Cerrar sesión
+    /**
+     * Cierra la sesión actual del jugador.
+     */
+    fun cerrarSesion() {
         auth.signOut()
     }
 }
