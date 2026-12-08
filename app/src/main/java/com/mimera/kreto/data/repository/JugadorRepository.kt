@@ -2,26 +2,40 @@ package com.mimera.kreto.data.repository
 
 import com.mimera.kreto.data.remote.AuthFirebaseDataSource
 import com.mimera.kreto.model.Jugador
+import com.mimera.kreto.util.SeguridadEntrada
 
 class JugadorRepository(
     private val authDataSource: AuthFirebaseDataSource = AuthFirebaseDataSource()
 ) {
 
     /**
-     * Comprueba primero que el nombre de usuario no exista y luego registra al jugador.
+     * Sanea y valida los datos de registro, comprueba la disponibilidad del nombre de usuario
+     * y registra al jugador incluyendo su fecha de nacimiento en Firestore.
      */
     fun registrarJugador(
         email: String,
         password: String,
         nombreUsuario: String,
+        fechaNacimiento: String,
         onExito: (Jugador) -> Unit,
         onError: (String) -> Unit
     ) {
-        val emailLimpio = email.trim()
-        val nombreLimpio = nombreUsuario.trim()
+        val emailLimpio = SeguridadEntrada.sanearEmail(email)
+        val nombreLimpio = SeguridadEntrada.sanearNombreUsuario(nombreUsuario).trim()
+        val fechaLimpia = fechaNacimiento.trim()
 
-        if (nombreLimpio.isBlank()) {
-            onError("El nombre de usuario no puede estar vacío")
+        if (!SeguridadEntrada.esNombreUsuarioValido(nombreLimpio)) {
+            onError("Usa entre 3 y 20 caracteres (letras, tildes, Ñ, números, espacios, - o ')")
+            return
+        }
+
+        if (!SeguridadEntrada.esEmailValido(emailLimpio)) {
+            onError("Introduce un correo electrónico válido")
+            return
+        }
+
+        if (fechaLimpia.isBlank()) {
+            onError("Selecciona tu fecha de nacimiento")
             return
         }
 
@@ -33,6 +47,7 @@ class JugadorRepository(
                     email = emailLimpio,
                     password = password,
                     nombreUsuario = nombreLimpio,
+                    fechaNacimiento = fechaLimpia,
                     onExito = onExito,
                     onError = onError
                 )
@@ -49,8 +64,9 @@ class JugadorRepository(
         onExito: (Jugador) -> Unit,
         onError: (String) -> Unit
     ) {
+        val emailLimpio = SeguridadEntrada.sanearEmail(email)
         authDataSource.iniciarSesion(
-            email = email.trim(),
+            email = emailLimpio,
             password = password,
             onExito = onExito,
             onError = onError

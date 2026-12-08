@@ -34,17 +34,20 @@ class AuthFirebaseDataSource(
     }
 
     /**
-     * Registra un nuevo usuario en Firebase Auth y guarda su perfil inicial en Firestore.
+     * Registra un nuevo usuario en Firebase Auth y guarda su perfil inicial en Firestore
+     * incluyendo fechaNacimiento, puntosXp iniciales y nivel 1 desbloqueado.
      */
     fun registrarUsuario(
         email: String,
         password: String,
         nombreUsuario: String,
+        fechaNacimiento: String,
         onExito: (Jugador) -> Unit,
         onError: (String) -> Unit
     ) {
         val emailLimpio = email.trim()
         val nombreLimpio = nombreUsuario.trim()
+        val fechaLimpia = fechaNacimiento.trim()
 
         auth.createUserWithEmailAndPassword(emailLimpio, password)
             .addOnSuccessListener { authResult ->
@@ -57,7 +60,10 @@ class AuthFirebaseDataSource(
                 val jugador = Jugador(
                     id = uid,
                     nombreUsuario = nombreLimpio,
-                    email = emailLimpio
+                    email = emailLimpio,
+                    fechaNacimiento = fechaLimpia,
+                    puntosXp = 0,
+                    nivelesDesbloqueados = listOf(1)
                 )
 
                 firestore.collection("jugadores")
@@ -99,6 +105,7 @@ class AuthFirebaseDataSource(
                     .get()
                     .addOnSuccessListener { documento ->
                         val jugador = documento.toObject(Jugador::class.java)
+                            ?.copy(id = documento.id.ifBlank { uid })
                         if (jugador != null) {
                             onExito(jugador)
                         } else {
@@ -109,8 +116,8 @@ class AuthFirebaseDataSource(
                         onError(error.localizedMessage ?: "Error al cargar el perfil")
                     }
             }
-            .addOnFailureListener { error ->
-                onError(error.localizedMessage ?: "Correo o contraseña incorrectos")
+            .addOnFailureListener {
+                onError("Datos incorrectos")
             }
     }
 

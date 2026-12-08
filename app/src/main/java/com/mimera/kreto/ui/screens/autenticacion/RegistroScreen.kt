@@ -1,6 +1,8 @@
 package com.mimera.kreto.ui.screens.autenticacion
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,15 +23,24 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DatePicker
+import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -41,6 +52,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mimera.kreto.ui.components.KretoLayout
 import com.mimera.kreto.ui.theme.KretoTheme
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+import kotlinx.coroutines.delay
 
 @Composable
 fun RegistroScreen(
@@ -49,9 +65,10 @@ fun RegistroScreen(
     modifier: Modifier = Modifier,
     viewModel: AutenticacionViewModel = viewModel()
 ) {
-    LaunchedEffect(viewModel.autenticado) {
-        if (viewModel.autenticado) {
-            viewModel.consumirAutenticacion()
+    LaunchedEffect(viewModel.registroExitoso) {
+        if (viewModel.registroExitoso) {
+            delay(1600)
+            viewModel.consumirRegistroExitoso()
             onRegisterSuccess()
         }
     }
@@ -64,6 +81,11 @@ fun RegistroScreen(
         aceptaTerminos = viewModel.aceptaTerminos,
         nombreError = viewModel.nombreError,
         errorMensaje = viewModel.mensajeError,
+        mensajeExito = if (viewModel.registroExitoso) {
+            viewModel.mensajeExitoRegistro ?: "Cuenta creada con éxito. Inicia sesión para continuar."
+        } else {
+            null
+        },
         isLoading = viewModel.cargando,
         onNombreChange = viewModel::onNombreUsuarioChange,
         onCorreoChange = viewModel::onEmailChange,
@@ -76,6 +98,7 @@ fun RegistroScreen(
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegistroContenido(
     nombre: String,
@@ -85,6 +108,7 @@ fun RegistroContenido(
     aceptaTerminos: Boolean,
     nombreError: String?,
     errorMensaje: String?,
+    mensajeExito: String?,
     isLoading: Boolean,
     onNombreChange: (String) -> Unit,
     onCorreoChange: (String) -> Unit,
@@ -96,6 +120,33 @@ fun RegistroContenido(
     modifier: Modifier = Modifier
 ) {
     val colorScheme = MaterialTheme.colorScheme
+    var mostrarDatePicker by remember { mutableStateOf(false) }
+    val datePickerState = rememberDatePickerState()
+
+    if (mostrarDatePicker) {
+        DatePickerDialog(
+            onDismissRequest = { mostrarDatePicker = false },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        datePickerState.selectedDateMillis?.let { millis ->
+                            onFechaNacimientoChange(formatearFechaUtc(millis))
+                        }
+                        mostrarDatePicker = false
+                    }
+                ) {
+                    Text("Aceptar")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { mostrarDatePicker = false }) {
+                    Text("Cancelar")
+                }
+            }
+        ) {
+            DatePicker(state = datePickerState)
+        }
+    }
 
     KretoLayout(
         modifier = modifier,
@@ -203,32 +254,40 @@ fun RegistroContenido(
                         modifier = Modifier.fillMaxWidth()
                     )
 
-                    OutlinedTextField(
-                        value = fechaNacimiento,
-                        onValueChange = onFechaNacimientoChange,
-                        label = { Text("Fecha de nacimiento (DD/MM/AAAA)") },
-                        singleLine = true,
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Outlined.Cake,
-                                contentDescription = null,
-                                tint = colorScheme.primary
-                            )
-                        },
-                        keyboardOptions = KeyboardOptions(
-                            keyboardType = KeyboardType.Number,
-                            imeAction = ImeAction.Next
-                        ),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedBorderColor = colorScheme.primary,
-                            unfocusedBorderColor = colorScheme.outlineVariant,
-                            focusedTextColor = colorScheme.onSurface,
-                            unfocusedTextColor = colorScheme.onSurface,
-                            focusedLabelColor = colorScheme.primary,
-                            unfocusedLabelColor = colorScheme.onSurfaceVariant
-                        ),
-                        modifier = Modifier.fillMaxWidth()
-                    )
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        OutlinedTextField(
+                            value = fechaNacimiento,
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text("Fecha de nacimiento") },
+                            placeholder = { Text("DD/MM/AAAA") },
+                            singleLine = true,
+                            leadingIcon = {
+                                IconButton(onClick = { mostrarDatePicker = true }) {
+                                    Icon(
+                                        imageVector = Icons.Outlined.Cake,
+                                        contentDescription = "Seleccionar fecha de nacimiento",
+                                        tint = colorScheme.primary
+                                    )
+                                }
+                            },
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedBorderColor = colorScheme.primary,
+                                unfocusedBorderColor = colorScheme.outlineVariant,
+                                focusedTextColor = colorScheme.onSurface,
+                                unfocusedTextColor = colorScheme.onSurface,
+                                focusedLabelColor = colorScheme.primary,
+                                unfocusedLabelColor = colorScheme.onSurfaceVariant
+                            ),
+                            modifier = Modifier.fillMaxWidth()
+                        )
+
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .clickable { mostrarDatePicker = true }
+                        )
+                    }
 
                     KretoPasswordField(
                         password = contrasena,
@@ -261,6 +320,16 @@ fun RegistroContenido(
                             text = errorMensaje,
                             style = MaterialTheme.typography.bodySmall,
                             color = colorScheme.error,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+
+                    if (!mensajeExito.isNullOrBlank()) {
+                        Text(
+                            text = mensajeExito,
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = colorScheme.secondary,
                             modifier = Modifier.fillMaxWidth()
                         )
                     }
@@ -317,6 +386,13 @@ fun RegistroContenido(
     }
 }
 
+private fun formatearFechaUtc(millis: Long): String {
+    val formatter = SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).apply {
+        timeZone = TimeZone.getTimeZone("UTC")
+    }
+    return formatter.format(Date(millis))
+}
+
 @Preview(showBackground = true)
 @Composable
 fun RegistroScreenPreview() {
@@ -329,6 +405,7 @@ fun RegistroScreenPreview() {
             aceptaTerminos = true,
             nombreError = null,
             errorMensaje = null,
+            mensajeExito = null,
             isLoading = false,
             onNombreChange = {},
             onCorreoChange = {},

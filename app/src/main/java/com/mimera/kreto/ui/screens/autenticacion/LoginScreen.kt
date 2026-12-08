@@ -70,6 +70,7 @@ fun LoginScreen(
         contrasena = viewModel.password,
         errorMensaje = viewModel.mensajeError,
         isLoading = viewModel.cargando,
+        isBlocked = viewModel.loginBloqueado,
         onCorreoChange = viewModel::onEmailChange,
         onContrasenaChange = viewModel::onPasswordChange,
         onIniciarSesionClick = viewModel::iniciarSesion,
@@ -88,9 +89,11 @@ fun LoginContenido(
     onContrasenaChange: (String) -> Unit,
     onIniciarSesionClick: () -> Unit,
     onCrearPerfilClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isBlocked: Boolean = false
 ) {
     val colorScheme = MaterialTheme.colorScheme
+    val camposHabilitados = !isLoading && !isBlocked
 
     KretoLayout(
         modifier = modifier
@@ -137,6 +140,7 @@ fun LoginContenido(
                     OutlinedTextField(
                         value = correo,
                         onValueChange = onCorreoChange,
+                        enabled = camposHabilitados,
                         label = { Text("Correo electrónico") },
                         singleLine = true,
                         leadingIcon = {
@@ -164,6 +168,7 @@ fun LoginContenido(
                     KretoPasswordField(
                         password = contrasena,
                         onPasswordChange = onContrasenaChange,
+                        enabled = camposHabilitados,
                         imeAction = ImeAction.Done
                     )
 
@@ -180,7 +185,7 @@ fun LoginContenido(
 
                     Button(
                         onClick = onIniciarSesionClick,
-                        enabled = !isLoading,
+                        enabled = camposHabilitados,
                         colors = ButtonDefaults.buttonColors(
                             containerColor = colorScheme.primary,
                             contentColor = colorScheme.onPrimary
@@ -197,7 +202,7 @@ fun LoginContenido(
                             )
                         } else {
                             Text(
-                                text = "Entrar a K-Reto",
+                                text = if (isBlocked) "Acceso bloqueado" else "Entrar a K-Reto",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -235,6 +240,7 @@ internal fun KretoPasswordField(
     password: String,
     onPasswordChange: (String) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     label: String = "Contraseña",
     imeAction: ImeAction = ImeAction.Done
 ) {
@@ -261,6 +267,7 @@ internal fun KretoPasswordField(
 
     OutlinedSecureTextField(
         state = passwordState,
+        enabled = enabled,
         label = { Text(label) },
         leadingIcon = {
             Icon(
@@ -270,7 +277,10 @@ internal fun KretoPasswordField(
             )
         },
         trailingIcon = {
-            IconButton(onClick = { contrasenaVisible = !contrasenaVisible }) {
+            IconButton(
+                onClick = { contrasenaVisible = !contrasenaVisible },
+                enabled = enabled
+            ) {
                 Icon(
                     imageVector = if (contrasenaVisible) {
                         Icons.Outlined.VisibilityOff

@@ -76,8 +76,8 @@ fun Navigation(
             RegistroScreen(
                 viewModel = authViewModel,
                 onRegisterSuccess = {
-                    navController.navigate(Routes.Home) {
-                        popUpTo<Routes.Login> { inclusive = true }
+                    navController.navigate(Routes.Login) {
+                        popUpTo<Routes.Registro> { inclusive = true }
                     }
                 },
                 onNavigateBack = {
@@ -102,7 +102,6 @@ fun Navigation(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
-
                 }
             }
         }
