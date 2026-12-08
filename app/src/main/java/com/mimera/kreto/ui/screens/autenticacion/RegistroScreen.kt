@@ -25,7 +25,6 @@ import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -52,11 +51,12 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mimera.kreto.ui.components.KretoLayout
 import com.mimera.kreto.ui.theme.KretoTheme
+import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
-import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 fun RegistroScreen(
@@ -67,7 +67,7 @@ fun RegistroScreen(
 ) {
     LaunchedEffect(viewModel.registroExitoso) {
         if (viewModel.registroExitoso) {
-            delay(1600)
+            delay(1600.milliseconds)
             viewModel.consumirRegistroExitoso()
             onRegisterSuccess()
         }
@@ -98,7 +98,6 @@ fun RegistroScreen(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RegistroContenido(
     nombre: String,

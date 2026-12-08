@@ -202,7 +202,7 @@ fun LoginContenido(
                             )
                         } else {
                             Text(
-                                text = if (isBlocked) "Acceso bloqueado" else "Entrar a K-Reto",
+                                text = if (isBlocked) "Acceso bloqueado" else "Continuar",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold
                             )
