@@ -17,6 +17,15 @@
     <string name="onboarding_siguiente">Siguiente</string>
 
     <!-- LoginScreen -->
+    <string name="lema_inferior">JUEGA • APRENDE • SUPÉRATE</string>
+    <string name="login_inicia">Inicia sesión</string>
+    <string name="login_resuelve">Resuelve retos, suma puntos y desbloquea tu potencial.</string>
+    <string name="login_correo">Correo electrónico</string>
+    <string name="login_bloqueado">Acceso bloqueado</string>
+    <string name="login_continuar">Continuar</string>
+    <string name="Login_cuenta">¿Aún no tienes cuenta?</string>
+    <string name="Login_perfil">Crear perfil</string>
+
 
     <!-- RegisterScreen -->
 
@@ -24,6 +33,5 @@
 
 
 
-    <string name="lema_inferior">JUEGA • APRENDE • SUPÉRATE</string>
 
 </resources>

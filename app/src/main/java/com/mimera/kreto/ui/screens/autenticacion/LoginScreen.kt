@@ -41,6 +41,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -48,6 +49,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.mimera.Kreto_App.R
 import com.mimera.kreto.ui.components.KretoLayout
 import com.mimera.kreto.ui.theme.KretoTheme
 
@@ -107,7 +109,7 @@ fun LoginContenido(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Inicia sesión",
+                text = stringResource(R.string.login_inicia),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = colorScheme.onBackground,
@@ -117,7 +119,7 @@ fun LoginContenido(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "Resuelve retos, suma puntos y desbloquea tu potencial.",
+                text = stringResource(R.string.login_resuelve),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -141,7 +143,7 @@ fun LoginContenido(
                         value = correo,
                         onValueChange = onCorreoChange,
                         enabled = camposHabilitados,
-                        label = { Text("Correo electrónico") },
+                        label = { Text(stringResource(R.string.login_correo)) },
                         singleLine = true,
                         leadingIcon = {
                             Icon(
@@ -202,7 +204,9 @@ fun LoginContenido(
                             )
                         } else {
                             Text(
-                                text = if (isBlocked) "Acceso bloqueado" else "Continuar",
+                                text = if (isBlocked) stringResource(R.string.login_bloqueado) else stringResource(
+                                    R.string.login_continuar
+                                ),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -219,13 +223,13 @@ fun LoginContenido(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "¿Aún no tienes cuenta?",
+                    text = stringResource(R.string.Login_cuenta),
                     style = MaterialTheme.typography.bodyMedium,
                     color = colorScheme.onSurfaceVariant
                 )
                 TextButton(onClick = onCrearPerfilClick) {
                     Text(
-                        text = "Crear perfil",
+                        text = stringResource(R.string.Login_perfil),
                         color = colorScheme.secondary,
                         fontWeight = FontWeight.SemiBold
                     )
