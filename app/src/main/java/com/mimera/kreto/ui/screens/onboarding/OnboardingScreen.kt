@@ -1,5 +1,6 @@
 package com.mimera.kreto.ui.screens.onboarding
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -29,33 +30,35 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mimera.Kreto_App.R
 import com.mimera.kreto.ui.components.KretoLayout
 import com.mimera.kreto.ui.theme.KretoTheme
 import kotlinx.coroutines.launch
 
 data class PasoOnboarding(
-    val titulo: String,
-    val descripcion: String,
+    @StringRes val tituloRes: Int,
+    @StringRes val descripcionRes: Int,
     val icono: ImageVector
 )
 
 private val pasosPorDefecto = listOf(
     PasoOnboarding(
-        titulo = "Repasa Kotlin paso a paso",
-        descripcion = "Avanza por 3 niveles (Básico, Intermedio y Avanzado) con tarjetas rápidas y fragmentos de código.",
+        tituloRes = R.string.onboarding_title_1,
+        descripcionRes = R.string.onboarding_desc_1,
         icono = Icons.Rounded.School
     ),
     PasoOnboarding(
-        titulo = "Gana +10 y arriesga -5",
-        descripcion = "Cada acierto suma +10 puntos y cada fallo resta -5 puntos con explicación al instante.",
+        tituloRes = R.string.onboarding_title_2,
+        descripcionRes = R.string.onboarding_desc_2,
         icono = Icons.Rounded.Code
     ),
     PasoOnboarding(
-        titulo = "Escala al Top 10",
-        descripcion = "Supera rondas, desbloquea niveles y compite por las primeras posiciones del ranking.",
+        tituloRes = R.string.onboarding_title_3,
+        descripcionRes = R.string.onboarding_desc_3,
         icono = Icons.Rounded.EmojiEvents
     )
 )
@@ -97,7 +100,7 @@ fun OnboardingContenido(
             ) {
                 if (!esUltimaPagina) {
                     TextButton(onClick = onComenzarClick) {
-                        Text(text = "Saltar")
+                        Text(text = stringResource(R.string.onboarding_skip))
                     }
                 }
             }
@@ -118,7 +121,7 @@ fun OnboardingContenido(
                 ) {
                     Icon(
                         imageVector = paso.icono,
-                        contentDescription = paso.titulo,
+                        contentDescription = stringResource(paso.tituloRes),
                         modifier = Modifier.size(88.dp),
                         tint = MaterialTheme.colorScheme.primary
                     )
@@ -126,7 +129,7 @@ fun OnboardingContenido(
                     Spacer(modifier = Modifier.height(28.dp))
 
                     Text(
-                        text = paso.titulo,
+                        text = stringResource(paso.tituloRes),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground,
                         textAlign = TextAlign.Center
@@ -135,7 +138,7 @@ fun OnboardingContenido(
                     Spacer(modifier = Modifier.height(12.dp))
 
                     Text(
-                        text = paso.descripcion,
+                        text = stringResource(paso.descripcionRes),
                         style = MaterialTheme.typography.bodyLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         textAlign = TextAlign.Center
@@ -177,7 +180,9 @@ fun OnboardingContenido(
                     .fillMaxWidth()
                     .height(48.dp)
             ) {
-                Text(text = if (esUltimaPagina) "Empezar" else "Siguiente")
+                Text(text = if (esUltimaPagina) stringResource(R.string.onboarding_empezar) else stringResource(
+                    R.string.onboarding_siguiente
+                ))
             }
         }
     }
