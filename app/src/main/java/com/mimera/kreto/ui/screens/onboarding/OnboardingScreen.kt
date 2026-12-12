@@ -34,7 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mimera.Kreto_App.R
+import com.mimera.kreto.R
 import com.mimera.kreto.ui.components.KretoLayout
 import com.mimera.kreto.ui.theme.KretoTheme
 import kotlinx.coroutines.launch

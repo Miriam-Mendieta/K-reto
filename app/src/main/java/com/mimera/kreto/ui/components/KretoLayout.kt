@@ -31,8 +31,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.mimera.Kreto_App.R
 import com.mimera.kreto.ui.theme.KretoTheme
+import com.mimera.kreto.R
 
 /**
  * Layout base reutilizable de toda la aplicación.
@@ -45,7 +45,7 @@ import com.mimera.kreto.ui.theme.KretoTheme
 @Composable
 fun KretoLayout(
     modifier: Modifier = Modifier,
-    lemaPie: String = stringResource(R.string.lema_inferior),// Texto mostrado en el pie de página
+    lemaPie: String = "",// Texto mostrado en el pie de página
     mostrarPie: Boolean = true, // Permite mostrar u ocultar el pie de pantalla
     onVolverClick: (() -> Unit)? = null,// Callback del botón volver. Si es null no se mostrará el icono.
     accionesTopBar: @Composable RowScope.() -> Unit = {},// Acciones personalizadas que aparecerán en la parte derecha de la TopBar

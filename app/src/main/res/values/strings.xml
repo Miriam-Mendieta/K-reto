@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">K-Reto</string>
+
     <!-- SplashScreen -->
     <string name="kotlin_reto">Kotlin, un reto a la vez.</string>
     <string name="preparando">Preparando tu reto&#8230;</string>
@@ -25,7 +26,6 @@
     <string name="login_continuar">Continuar</string>
     <string name="Login_cuenta">¿Aún no tienes cuenta?</string>
     <string name="Login_perfil">Crear perfil</string>
-
 
     <!-- RegisterScreen -->
 
