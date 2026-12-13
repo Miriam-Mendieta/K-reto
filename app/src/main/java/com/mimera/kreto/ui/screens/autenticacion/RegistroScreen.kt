@@ -42,6 +42,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.mimera.kreto.R
 import com.mimera.kreto.ui.components.KretoLayout
 import com.mimera.kreto.ui.theme.KretoTheme
 import kotlinx.coroutines.delay
@@ -82,7 +84,7 @@ fun RegistroScreen(
         nombreError = viewModel.nombreError,
         errorMensaje = viewModel.mensajeError,
         mensajeExito = if (viewModel.registroExitoso) {
-            viewModel.mensajeExitoRegistro ?: "Cuenta creada con éxito. Inicia sesión para continuar."
+            viewModel.mensajeExitoRegistro ?: stringResource(R.string.registroScreen_creacion)
         } else {
             null
         },
@@ -134,12 +136,12 @@ fun RegistroContenido(
                         mostrarDatePicker = false
                     }
                 ) {
-                    Text("Aceptar")
+                    Text(stringResource(R.string.registroScreen_aceptar))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { mostrarDatePicker = false }) {
-                    Text("Cancelar")
+                    Text(stringResource(R.string.registroScreen_cancelar))
                 }
             }
         ) {
@@ -159,7 +161,7 @@ fun RegistroContenido(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = "Crear perfil",
+                text = stringResource(R.string.registroScreen_perfil),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = colorScheme.onBackground,
@@ -169,8 +171,8 @@ fun RegistroContenido(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = "HOLA KODER! \n Guarda tus logros...\n" +
-                        "Tu progreso comienza por un reto.",
+                text = stringResource(R.string.registroScreen_koder) +
+                        stringResource(R.string.registroScreen_progreso),
                 style = MaterialTheme.typography.bodyMedium,
                 color = colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center
@@ -193,7 +195,7 @@ fun RegistroContenido(
                     OutlinedTextField(
                         value = nombre,
                         onValueChange = onNombreChange,
-                        label = { Text("Nombre de Koder") },
+                        label = { Text(stringResource(R.string.registroScreen_nombre)) },
                         singleLine = true,
                         isError = !nombreError.isNullOrBlank(),
                         supportingText = {
@@ -229,7 +231,7 @@ fun RegistroContenido(
                     OutlinedTextField(
                         value = correo,
                         onValueChange = onCorreoChange,
-                        label = { Text("Correo electrónico") },
+                        label = { Text(stringResource(R.string.registroScreen_correo)) },
                         singleLine = true,
                         leadingIcon = {
                             Icon(
@@ -258,14 +260,14 @@ fun RegistroContenido(
                             value = fechaNacimiento,
                             onValueChange = {},
                             readOnly = true,
-                            label = { Text("Fecha de nacimiento") },
+                            label = { Text(stringResource(R.string.registroScreen_fecha)) },
                             placeholder = { Text("DD/MM/AAAA") },
                             singleLine = true,
                             leadingIcon = {
                                 IconButton(onClick = { mostrarDatePicker = true }) {
                                     Icon(
                                         imageVector = Icons.Outlined.Cake,
-                                        contentDescription = "Seleccionar fecha de nacimiento",
+                                        contentDescription = stringResource(R.string.registroScreen_fechaNac),
                                         tint = colorScheme.primary
                                     )
                                 }
@@ -308,7 +310,7 @@ fun RegistroContenido(
                             )
                         )
                         Text(
-                            text = "Acepto los términos y condiciones de K-Reto",
+                            text = stringResource(R.string.registroScreen_terminos),
                             style = MaterialTheme.typography.bodySmall,
                             color = colorScheme.onSurfaceVariant
                         )
@@ -352,7 +354,7 @@ fun RegistroContenido(
                             )
                         } else {
                             Text(
-                                text = "Registrarme",
+                                text = stringResource(R.string.registroScreen_registro),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -369,13 +371,13 @@ fun RegistroContenido(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = "¿Ya tienes una cuenta?",
+                    text = stringResource(R.string.registroScreen_tienes),
                     style = MaterialTheme.typography.bodyMedium,
                     color = colorScheme.onSurfaceVariant
                 )
                 TextButton(onClick = onNavigateBack) {
                     Text(
-                        text = "Inicia sesión",
+                        text = stringResource(R.string.registroScreen_inicioSesion),
                         color = colorScheme.secondary,
                         fontWeight = FontWeight.SemiBold
                     )

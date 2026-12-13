@@ -26,6 +26,20 @@
     <string name="login_continuar">Continuar</string>
     <string name="Login_cuenta">¿Aún no tienes cuenta?</string>
     <string name="Login_perfil">Crear perfil</string>
+    <string name="registroScreen_creacion">Cuenta creada con éxito. Inicia sesión para continuar.</string>
+    <string name="registroScreen_aceptar">Aceptar</string>
+    <string name="registroScreen_cancelar">Cancelar</string>
+    <string name="registroScreen_perfil">Crear perfil</string>
+    <string name="registroScreen_koder">HOLA KODER! \n Guarda tus logros...\n</string>
+    <string name="registroScreen_progreso">Tu progreso comienza por un reto.</string>
+    <string name="registroScreen_nombre">Nombre de Koder</string>
+    <string name="registroScreen_correo">Correo electrónico</string>
+    <string name="registroScreen_fecha">Fecha de nacimiento</string>
+    <string name="registroScreen_fechaNac">Seleccionar fecha de nacimiento</string>
+    <string name="registroScreen_terminos">Acepto los términos y condiciones de K-Reto</string>
+    <string name="registroScreen_registro">Registrarme</string>
+    <string name="registroScreen_tienes">¿Ya tienes una cuenta?</string>
+    <string name="registroScreen_inicioSesion">Inicia sesión</string>
 
     <!-- RegisterScreen -->
 
