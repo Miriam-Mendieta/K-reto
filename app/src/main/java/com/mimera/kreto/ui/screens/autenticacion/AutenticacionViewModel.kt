@@ -195,7 +195,13 @@ class AutenticacionViewModel(
     fun consumirAutenticacion() {
         autenticado = false
     }
+    fun cerrarSesion() {
+        repository.cerrarSesion()
 
+        jugadorActual = null
+        autenticado = false
+        password = ""
+    }
     fun limpiarFormulario() {
         nombreUsuario = ""
         email = ""
