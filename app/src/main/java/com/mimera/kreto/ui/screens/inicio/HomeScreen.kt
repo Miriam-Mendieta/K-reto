@@ -32,15 +32,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mimera.kreto.R
 import com.mimera.kreto.model.Jugador
 import com.mimera.kreto.model.Nivel
 import com.mimera.kreto.ui.components.KretoLayout
@@ -81,36 +82,34 @@ fun HomeContenido(
     modifier: Modifier = Modifier
 ) {
     val colorScheme = MaterialTheme.colorScheme
-    val nombreSaludo = jugador.nombreUsuario.trim().ifBlank { "Koder" }
+    val nombreSaludo = jugador.nombreUsuario.trim().ifBlank { stringResource(R.string.home_usuario_defecto) }
 
-    val niveles = remember {
-        listOf(
-            Nivel(
-                numero = 1,
-                codigo = "01",
-                titulo = "Básico",
-                subtitulo = "Variables, tipos y operadores",
-                metaXp = 100,
-                textoDesbloqueado = "Jugar · 10 retos"
-            ),
-            Nivel(
-                numero = 2,
-                codigo = "02",
-                titulo = "Intermedio",
-                subtitulo = "Funciones y colecciones",
-                metaXp = 100,
-                textoDesbloqueado = "Jugar · 10 retos"
-            ),
-            Nivel(
-                numero = 3,
-                codigo = "03",
-                titulo = "Avanzado",
-                subtitulo = "Clases, null safety y más",
-                metaXp = 200,
-                textoDesbloqueado = "Jugar · 10 retos"
-            )
+    val niveles = listOf(
+        Nivel(
+            numero = 1,
+            codigo = "01",
+            titulo = stringResource(R.string.home_nivel01),
+            subtitulo = stringResource(R.string.home_nivel01_desc),
+            metaXp = 100,
+            textoDesbloqueado = stringResource(R.string.home_jugar_retos)
+        ),
+        Nivel(
+            numero = 2,
+            codigo = "02",
+            titulo = stringResource(R.string.home_nivel02),
+            subtitulo = stringResource(R.string.home_nivel02_desc),
+            metaXp = 100,
+            textoDesbloqueado = stringResource(R.string.home_jugar_retos)
+        ),
+        Nivel(
+            numero = 3,
+            codigo = "03",
+            titulo = stringResource(R.string.home_nivel03),
+            subtitulo = stringResource(R.string.home_nivel03_desc),
+            metaXp = 200,
+            textoDesbloqueado = stringResource(R.string.home_jugar_retos)
         )
-    }
+    )
 
     val siguienteMeta = when {
         jugador.puntosXp < 100 -> 100
@@ -126,14 +125,14 @@ fun HomeContenido(
             IconButton(onClick = onConfiguracionClick) {
                 Icon(
                     imageVector = Icons.Default.Settings,
-                    contentDescription = "Configuración",
+                    contentDescription = stringResource(R.string.home_configuracion),
                     tint = colorScheme.onSurface
                 )
             }
             IconButton(onClick = onCerrarSesionClick) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ExitToApp,
-                    contentDescription = "Salir",
+                    contentDescription = stringResource(R.string.home_salir),
                     tint = colorScheme.onSurface
                 )
             }
@@ -160,14 +159,20 @@ fun HomeContenido(
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(
-                                    text = "¡Hola, $nombreSaludo!",
+                                    text = stringResource(
+                                        R.string.home_saludo,
+                                        nombreSaludo
+                                    ),
                                     style = MaterialTheme.typography.headlineSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = colorScheme.onSurface
                                 )
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Text(
-                                    text = "Tu próxima meta: $siguienteMeta pts",
+                                    text = stringResource(
+                                        R.string.home_proxima_meta,
+                                        siguienteMeta
+                                    ),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = colorScheme.onSurfaceVariant
                                 )
@@ -181,7 +186,7 @@ fun HomeContenido(
                                     color = colorScheme.primary
                                 )
                                 Text(
-                                    text = "puntos",
+                                    text = stringResource(R.string.home_puntos),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = colorScheme.onSurfaceVariant
                                 )
@@ -225,12 +230,12 @@ fun HomeContenido(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Default.EmojiEvents,
-                                contentDescription = "Ranking Top 10",
+                                contentDescription = stringResource(R.string.home_ranking_desc),
                                 tint = colorScheme.secondary
                             )
                             Spacer(modifier = Modifier.width(10.dp))
                             Text(
-                                text = "Ranking Top 10",
+                                text = stringResource(R.string.home_ranking_top10),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Medium,
                                 color = colorScheme.onSecondaryContainer
@@ -249,7 +254,7 @@ fun HomeContenido(
             item {
                 Spacer(modifier = Modifier.height(24.dp))
                 Text(
-                    text = "ELIGE TU NIVEL",
+                    text = stringResource(R.string.home_elige_nivel),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.SemiBold,
                     color = colorScheme.onSurfaceVariant,
@@ -358,13 +363,13 @@ fun HomeContenido(
                             if (desbloqueado) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                                    contentDescription = "Entrar al nivel",
+                                    contentDescription = stringResource(R.string.home_entrar_nivel),
                                     tint = colorScheme.primary
                                 )
                             } else {
                                 Icon(
                                     imageVector = Icons.Default.Lock,
-                                    contentDescription = "Nivel bloqueado",
+                                    contentDescription = stringResource(R.string.home_nivel_bloqueado_desc),
                                     tint = colorScheme.onSurfaceVariant
                                 )
                             }
@@ -376,7 +381,10 @@ fun HomeContenido(
                             text = if (desbloqueado) {
                                 nivel.textoDesbloqueado
                             } else {
-                                "Se desbloquea con ${nivel.metaXp} pts"
+                                stringResource(
+                                    R.string.home_nivel_bloqueado,
+                                    nivel.metaXp
+                                )
                             },
                             style = MaterialTheme.typography.bodySmall,
                             fontWeight = if (desbloqueado) FontWeight.Medium else FontWeight.Normal,

@@ -26,6 +26,8 @@
     <string name="login_continuar">Continuar</string>
     <string name="Login_cuenta">¿Aún no tienes cuenta?</string>
     <string name="Login_perfil">Crear perfil</string>
+
+    <!-- RegisterScreen -->
     <string name="registroScreen_creacion">Cuenta creada con éxito. Inicia sesión para continuar.</string>
     <string name="registroScreen_aceptar">Aceptar</string>
     <string name="registroScreen_cancelar">Cancelar</string>
@@ -40,11 +42,29 @@
     <string name="registroScreen_registro">Registrarme</string>
     <string name="registroScreen_tienes">¿Ya tienes una cuenta?</string>
     <string name="registroScreen_inicioSesion">Inicia sesión</string>
-
-    <!-- RegisterScreen -->
+    <string name="HomeScreen_titulo01">Básico</string>
 
     <!-- HomeScreen -->
-
+    <string name="home_saludo">¡Hola, %1$s!</string>
+    <string name="home_usuario_defecto">Koder</string>
+    <string name="home_proxima_meta">Tu próxima meta: %1$d pts</string>
+    <string name="home_puntos">puntos</string>
+    <string name="home_configuracion">Configuración</string>
+    <string name="home_salir">Salir</string>
+    <string name="home_ranking_top10">Ranking Top 10</string>
+    <string name="home_elige_nivel">ELIGE TU NIVEL</string>
+    <!-- Niveles -->
+    <string name="home_nivel01">Básico</string>
+    <string name="home_nivel01_desc">Variables, tipos y operadores</string>
+    <string name="home_nivel02">Intermedio</string>
+    <string name="home_nivel02_desc">Funciones y colecciones</string>
+    <string name="home_nivel03">Avanzado</string>
+    <string name="home_nivel03_desc">Clases, null safety y más</string>
+    <string name="home_jugar_retos">Jugar · 10 retos</string>
+    <string name="home_nivel_bloqueado">Se desbloquea con %1$d pts</string>
+    <string name="home_entrar_nivel">Entrar al nivel</string>
+    <string name="home_nivel_bloqueado_desc">Nivel bloqueado</string>
+    <string name="home_ranking_desc">Ranking Top 10</string>
 
 
 
