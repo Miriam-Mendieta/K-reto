@@ -98,8 +98,11 @@ fun LoginContenido(
     val camposHabilitados = !isLoading && !isBlocked
 
     KretoLayout(
-        modifier = modifier
+        modifier = modifier,
+        lemaPie = stringResource(R.string.lema_inferior),
+
     ) {
+
         Column(
             modifier = Modifier
                 .fillMaxSize()

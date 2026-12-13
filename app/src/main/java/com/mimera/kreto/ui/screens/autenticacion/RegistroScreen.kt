@@ -151,6 +151,7 @@ fun RegistroContenido(
 
     KretoLayout(
         modifier = modifier,
+        lemaPie = stringResource(R.string.lema_inferior),
         onVolverClick = onNavigateBack
     ) {
         Column(
@@ -383,6 +384,7 @@ fun RegistroContenido(
                     )
                 }
             }
+
         }
     }
 }

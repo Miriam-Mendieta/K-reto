@@ -119,7 +119,8 @@ fun HomeContenido(
     val progresoMeta = (jugador.puntosXp.toFloat() / siguienteMeta.toFloat()).coerceIn(0f, 1f)
 
     KretoLayout(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier,
+        lemaPie = stringResource(R.string.lema_inferior),
         onVolverClick = null,
         accionesTopBar = {
             IconButton(onClick = onConfiguracionClick) {
