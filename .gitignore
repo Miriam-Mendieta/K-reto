@@ -11,3 +11,5 @@ build/
 *.jks
 *.keystore
 *.log
+google-services.json
+app/google-services.json
